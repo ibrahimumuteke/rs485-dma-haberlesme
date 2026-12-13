@@ -1,0 +1,43 @@
+# STM32 ve C derleme çıktıları
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.su
+*.d
+Debug/
+Release/
+build/
+cmake-build-*/
+*.launch
+.settings/
+.metadata
+
+# Python önbellekleri ve sanal ortamlar
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+env/
+pip-wheel-metadata/
+
+# Geliştirme ortamı ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Sinyal bütünlüğü çıktıları sürüm kontrolünde tutulur.
+!Signal_Integrity_Sim/*.png
+!Signal_Integrity_Sim/*.cir
+
+# LTspice çıktıları
+*.raw
+*.log
+*.net

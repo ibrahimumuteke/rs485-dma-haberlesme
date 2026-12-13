@@ -1,0 +1,15 @@
+* RS-485 hatti: 120 ohm sonlandirma karsilastirmasi (921,6 kbit/s)
+* Ayni surucu iki ozdes 20 m hatti surer: ust hat sonlandirilmamis, alt hat 120 ohm ile sonlandirilmis.
+* Basitlestirilmis model: kayipsiz hat, Z0 = 120 ohm, gecikme 5 ns/m. Diferansiyel sinyal tek uclu gosterilir.
+VTX SRC 0 PULSE(-2 2 100n 10n 10n 1.075u 2.17u)
+RDRV1 SRC IN_ACIK 30
+T1 IN_ACIK 0 RX_ACIK 0 Z0=120 Td=100n
+RRX1 RX_ACIK 0 12k
+RDRV2 SRC IN_120R 30
+T2 IN_120R 0 RX_120R 0 Z0=120 Td=100n
+RTERM RX_120R 0 120
+RRX2 RX_120R 0 12k
+.tran 0 6u 0 1n
+.meas tran tepe_acik MAX V(RX_ACIK)
+.meas tran tepe_120R MAX V(RX_120R)
+.end
